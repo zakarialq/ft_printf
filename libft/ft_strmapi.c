@@ -1,0 +1,35 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_strmapi.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: zalachqa <zalachqa@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/07 16:26:08 by zalachqa          #+#    #+#             */
+/*   Updated: 2026/11/15 16:00:17 by zalachqa         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "libft.h"
+
+char	*ft_strmapi(char const *s, char (*f)(unsigned int, char))
+{
+	size_t			lens;
+	unsigned int	x;
+	char			*p;
+
+	if (!s || !f)
+		return (NULL);
+	lens = ft_strlen(s);
+	p = malloc(sizeof(char) * (lens + 1));
+	if (!p)
+		return (NULL);
+	x = 0;
+	while (s[x])
+	{
+		p[x] = f(x, s[x]);
+		x++;
+	}
+	p[x] = '\0';
+	return (p);
+}
